@@ -1,0 +1,27 @@
+{
+	"touch_controller_rift_cv1_to_touch_controller": {
+		"source_profile": "/interaction_profiles/meta/touch_controller_rift_cv1",
+		"target_profile": "/interaction_profiles/oculus/touch_controller",
+		"helpers": [
+			"/helper/controller/identity/output",
+			"/helper/controller/identity/poses",
+			"/helper/controller/identity/squeeze",
+			"/helper/controller/identity/thumbstick",
+			"/helper/controller/identity/abxy",
+			"/helper/controller/identity/trigger",
+			"/helper/controller/identity/menu_and_system"
+		],
+		"bindings": {
+			"/user/hand/left/input/thumb_resting_surfaces/proximity": true,
+			"/user/hand/left/input/thumbrest/touch": true,
+			"/user/hand/left/input/thumbstick/touch": true,
+			"/user/hand/left/input/trigger/proximity": true,
+			"/user/hand/left/input/trigger/touch": true,
+			"/user/hand/right/input/thumb_resting_surfaces/proximity": true,
+			"/user/hand/right/input/thumbrest/touch": true,
+			"/user/hand/right/input/thumbstick/touch": true,
+			"/user/hand/right/input/trigger/proximity": true,
+			"/user/hand/right/input/trigger/touch": true
+		}
+	}
+}
