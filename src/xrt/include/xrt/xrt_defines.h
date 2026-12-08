@@ -940,6 +940,41 @@ enum xrt_device_type
 };
 
 /*!
+ * Where on the body (or on what) a generic tracker is worn, as the user
+ * assigned it. These are the roles of XR_HTCX_vive_tracker_interaction
+ * (revision 3), which are also OpenVR's tracker roles.
+ *
+ * Zero means no role, so zero initialized storage has no roles.
+ *
+ * @see xrt_system_roles::trackers, xrt_io_cache_device::tracker_role
+ * @ingroup xrt_iface
+ */
+enum xrt_tracker_role
+{
+	XRT_TRACKER_ROLE_NONE = 0,
+	XRT_TRACKER_ROLE_HANDHELD_OBJECT,
+	XRT_TRACKER_ROLE_LEFT_FOOT,
+	XRT_TRACKER_ROLE_RIGHT_FOOT,
+	XRT_TRACKER_ROLE_LEFT_SHOULDER,
+	XRT_TRACKER_ROLE_RIGHT_SHOULDER,
+	XRT_TRACKER_ROLE_LEFT_ELBOW,
+	XRT_TRACKER_ROLE_RIGHT_ELBOW,
+	XRT_TRACKER_ROLE_LEFT_KNEE,
+	XRT_TRACKER_ROLE_RIGHT_KNEE,
+	XRT_TRACKER_ROLE_LEFT_WRIST,
+	XRT_TRACKER_ROLE_RIGHT_WRIST,
+	XRT_TRACKER_ROLE_LEFT_ANKLE,
+	XRT_TRACKER_ROLE_RIGHT_ANKLE,
+	XRT_TRACKER_ROLE_WAIST,
+	XRT_TRACKER_ROLE_CHEST,
+	XRT_TRACKER_ROLE_CAMERA,
+	XRT_TRACKER_ROLE_KEYBOARD,
+
+	//! Number of values, not a role.
+	XRT_TRACKER_ROLE_COUNT,
+};
+
+/*!
  * Base type of this inputs.
  *
  * @ingroup xrt_iface

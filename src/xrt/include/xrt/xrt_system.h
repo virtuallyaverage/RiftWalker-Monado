@@ -193,6 +193,17 @@ struct xrt_system_roles
 	enum xrt_device_name right_profile;
 
 	enum xrt_device_name gamepad_profile;
+
+	/*!
+	 * Tracker role of each device, by its index in
+	 * @ref xrt_system_devices::static_xdevs; @ref XRT_TRACKER_ROLE_NONE
+	 * (zero) for a device without one. A change here is a role change like
+	 * the ones above: increment @ref generation_id.
+	 *
+	 * More than one device may have the same role; a consumer that needs
+	 * one device per role takes the first in index order.
+	 */
+	enum xrt_tracker_role trackers[XRT_SYSTEM_MAX_DEVICES];
 };
 
 /*!
@@ -204,7 +215,7 @@ struct xrt_system_roles
  */
 #define XRT_SYSTEM_ROLES_INIT                                                                                          \
 	{                                                                                                              \
-		0, -1, -1, -1, XRT_DEVICE_INVALID, XRT_DEVICE_INVALID, XRT_DEVICE_INVALID,                             \
+		0, -1, -1, -1, XRT_DEVICE_INVALID, XRT_DEVICE_INVALID, XRT_DEVICE_INVALID, {XRT_TRACKER_ROLE_NONE},    \
 	}
 
 /*!

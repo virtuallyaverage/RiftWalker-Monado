@@ -186,6 +186,13 @@ IoCache::getInfo(xrt_io_cache_info *out_info)
 		out_info->gamepad = static_to_cache[roles.gamepad];
 	}
 
+	// Tracker roles, per device.
+	for (uint32_t i = 0; i < mSystemDevices->static_xdev_count && i < XRT_SYSTEM_MAX_DEVICES; i++) {
+		if (static_to_cache[i] >= 0) {
+			out_info->devices[static_to_cache[i]].tracker_role = roles.trackers[i];
+		}
+	}
+
 	/*
 	 * Head and eyes are static roles stored as device pointers (not indices),
 	 * so locate their compacted cache entry by device id. They are duplicated

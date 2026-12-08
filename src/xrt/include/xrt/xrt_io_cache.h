@@ -59,6 +59,13 @@ struct xrt_io_cache_device
 
 	//! Index into the tracking origin list that this device's tracking origin lies at.
 	uint32_t tracking_origin;
+
+	/*!
+	 * The device's tracker role (@ref xrt_system_roles::trackers), or
+	 * @ref XRT_TRACKER_ROLE_NONE. Dynamic like the controller roles of
+	 * @ref xrt_io_cache_info: a change bumps the generation.
+	 */
+	enum xrt_tracker_role tracker_role;
 };
 
 /*!
