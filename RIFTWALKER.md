@@ -32,12 +32,13 @@ version text to the tag, so applications see, for example, `07c0fe1+rw1`.
 | Patch | Status | What it does |
 | --- | --- | --- |
 | CV1 Touch rebinding | in `07c0fe1+rw1` | `src/xrt/auxiliary/bindings/rebindings/15-touch_controller_rift_cv1.json`. An application that suggests only `/interaction_profiles/meta/touch_controller_rift_cv1` gets that profile on an Oculus Touch device, with every control, including thumb and trigger proximity. |
-| `XR_HTCX_vive_tracker_interaction` with role paths | planned | Tracker roles (`/user/vive_tracker_htcx/role/waist` and the others) for OpenXR applications. |
+| Device serial and type in the io cache | in `07c0fe1+rw2` | Two commits of the open upstream merge request monado/monado!3143 (`xrt: Don't include xrt_system.h from xrt_tracking.h`, `xrt: Expose device and tracking origin info over xrt_io_cache`), unchanged. The tracker extension needs the serial. Leave them out when upstream has merged them. |
+| `XR_HTCX_vive_tracker_interaction` with role paths | in `07c0fe1+rw2` | Two commits. `xrt: Add tracker roles to the system roles and the io cache`: `enum xrt_tracker_role`, `xrt_system_roles::trackers` (dynamic, per device), `xrt_io_cache_device::tracker_role`. `st/oxr: Implement XR_HTCX_vive_tracker_interaction`: the 17 role paths (`/user/vive_tracker_htcx/role/waist` and the others) as subaction paths, `xrEnumerateViveTrackerPathsHTCX`, `XrEventDataViveTrackerConnectedHTCX`, the build option `XRT_FEATURE_OPENXR_INTERACTION_VIVE_TRACKER_HTCX` (off by default). The system's `get_roles` gives the roles. |
 | Hotplug | planned, maybe not needed | Devices that appear while applications run. Monado's device cache possibly makes a Monado change unnecessary. |
 
-Each patch is one commit with a message that tells what it changes, why, and
-how to remove it. To remove a patch, revert its commit, or leave it out when
-you rebase.
+Each patch is one commit, or a short group of commits, with messages that
+tell what it changes, why, and how to remove it. Each commit builds. To
+remove a patch, revert its commits, or leave them out when you rebase.
 
 ## Moving to a new upstream commit
 
