@@ -261,6 +261,16 @@ subaction_path_no_dups(struct oxr_logger *log,
 		                 variable, index);
 	}
 
+	if (!oxr_vive_tracker_enabled(inst) && oxr_subaction_path_is_vive_tracker_role(&inst->path_cache, path)) {
+		const char *str = NULL;
+		size_t length = 0;
+
+		oxr_path_get_string(log, inst, path, &str, &length);
+		return oxr_error(log, XR_ERROR_PATH_UNSUPPORTED,
+		                 "(%s[%u] == '%s') needs XR_HTCX_vive_tracker_interaction enabled.", variable, index,
+		                 str);
+	}
+
 #define HANDLE_SUBACTION_PATH(X)                                                                                       \
 	if (path == inst->path_cache.X) {                                                                              \
 		if (subaction_paths->X) {                                                                              \

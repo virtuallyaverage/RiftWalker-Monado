@@ -682,6 +682,21 @@ oxr_xrGetFaceExpressionWeights2FB(XrFaceTracker2FB faceTracker,
 
 /*
  *
+ * oxr_api_vive_tracker.c
+ *
+ */
+
+#ifdef OXR_HAVE_HTCX_vive_tracker_interaction
+//! OpenXR API function @ep{xrEnumerateViveTrackerPathsHTCX}
+XRAPI_ATTR XrResult XRAPI_CALL
+oxr_xrEnumerateViveTrackerPathsHTCX(XrInstance instance,
+                                    uint32_t pathCapacityInput,
+                                    uint32_t *pathCountOutput,
+                                    XrViveTrackerPathsHTCX *paths);
+#endif
+
+/*
+ *
  * oxr_api_xdev.c
  *
  */

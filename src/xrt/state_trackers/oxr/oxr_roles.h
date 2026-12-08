@@ -153,6 +153,18 @@ get_role_profile_hand_tracking_conforming_right(const struct oxr_roles *roles)
 	return XRT_DEVICE_INVALID;
 }
 
+/*
+ * The tracker roles of XR_HTCX_vive_tracker_interaction have no dynamic
+ * profile: the device's own name picks it (see oxr_io_cache_role_index).
+ */
+#define MAKE_GET_TRACKER_ROLE_PROFILE_FN(NAME, ROLE)                                                                   \
+	static inline enum xrt_device_name get_role_profile_##NAME(const struct oxr_roles *roles)                      \
+	{                                                                                                              \
+		return XRT_DEVICE_INVALID;                                                                             \
+	}
+OXR_FOR_EACH_VIVE_TRACKER_ROLE(MAKE_GET_TRACKER_ROLE_PROFILE_FN)
+#undef MAKE_GET_TRACKER_ROLE_PROFILE_FN
+
 #define MAKE_GET_DYN_ROLE_PROFILE_FN(ROLE)                                                                             \
 	static inline enum xrt_device_name get_role_profile_##ROLE(const struct oxr_roles *roles)                      \
 	{                                                                                                              \

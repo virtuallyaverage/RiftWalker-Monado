@@ -4,7 +4,8 @@
 		"target_profile": "/interaction_profiles/meta/touch_controller_rift_cv1",
 		"helpers": [
 			"/helper/controller/identity/output",
-			"/helper/controller/identity/trigger"
+			"/helper/controller/identity/trigger",
+			"/helper/vive_tracker_htcx/no_roles"
 		],
 		"bindings": {
 			"/user/hand/left/input/grip": true,

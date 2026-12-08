@@ -38,6 +38,7 @@
 #include "oxr_handle_cast.h"
 #include "oxr_handle_base.h"
 #include "oxr_frame_sync.h"
+#include "oxr_vive_tracker.h"
 #include "oxr_forward_declarations.h"
 #include "oxr_refcounted.h"
 
@@ -699,6 +700,16 @@ oxr_event_push_XrEventDataSessionStateChanged(struct oxr_logger *log,
 XrResult
 oxr_event_push_XrEventDataInteractionProfileChanged(struct oxr_logger *log, struct oxr_session *sess);
 
+#ifdef OXR_HAVE_HTCX_vive_tracker_interaction
+/*!
+ * @p paths must stay valid as long as the instance (oxr_vive_tracker.c).
+ */
+XrResult
+oxr_event_push_XrEventDataViveTrackerConnectedHTCX(struct oxr_logger *log,
+                                                   struct oxr_instance *inst,
+                                                   const XrViveTrackerPathsHTCX *paths);
+#endif
+
 XrResult
 oxr_event_push_XrEventDataReferenceSpaceChangePending(struct oxr_logger *log,
                                                       struct oxr_session *sess,
@@ -1183,6 +1194,11 @@ struct oxr_instance
 		//! Stores only major.minor version. Simplifies comparisons for e.g. "at least OpenXR 1.1".
 		XrVersion major_minor;
 	} openxr_version;
+
+#ifdef OXR_HAVE_HTCX_vive_tracker_interaction
+	//! Trackers told to the application (XR_HTCX_vive_tracker_interaction).
+	struct oxr_vive_tracker_state vive_tracker;
+#endif
 
 	// Protects the function oxr_instance_init_system_locked.
 	struct os_mutex system_init_lock;

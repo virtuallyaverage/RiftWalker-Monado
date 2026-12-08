@@ -78,6 +78,7 @@ add_library(
 	oxr_api_negotiate.c
 	oxr_api_session.c
 	oxr_api_space.c
+	oxr_api_vive_tracker.c
 	oxr_api_swapchain.c
 	oxr_api_system.c
 	oxr_api_verify.h
@@ -101,6 +102,8 @@ add_library(
 	oxr_system.c
 	oxr_two_call.h
 	oxr_verify.c
+	oxr_vive_tracker.c
+	oxr_vive_tracker.h
 	oxr_xdev.c
 	${CMAKE_CURRENT_BINARY_DIR}/bindings/oxr_generated_bindings.c
 	${CMAKE_CURRENT_BINARY_DIR}/bindings/oxr_generated_bindings.h

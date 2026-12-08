@@ -417,6 +417,10 @@ handle_non_null(struct oxr_instance *inst, struct oxr_logger *log, const char *n
 	ENTRY_IF_EXT(xrGetFaceExpressionWeights2FB, FB_face_tracking2);
 #endif
 
+#ifdef OXR_HAVE_HTCX_vive_tracker_interaction
+	ENTRY_IF_EXT(xrEnumerateViveTrackerPathsHTCX, HTCX_vive_tracker_interaction);
+#endif // OXR_HAVE_HTCX_vive_tracker_interaction
+
 #ifdef OXR_HAVE_MNDX_xdev_space
 	ENTRY_IF_EXT(xrCreateXDevListMNDX, MNDX_xdev_space);
 	ENTRY_IF_EXT(xrGetXDevListGenerationNumberMNDX, MNDX_xdev_space);

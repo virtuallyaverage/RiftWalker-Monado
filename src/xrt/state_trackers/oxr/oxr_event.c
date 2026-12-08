@@ -209,6 +209,29 @@ oxr_event_push_XrEventDataInteractionProfileChanged(struct oxr_logger *log, stru
 	return XR_SUCCESS;
 }
 
+#ifdef OXR_HAVE_HTCX_vive_tracker_interaction
+XrResult
+oxr_event_push_XrEventDataViveTrackerConnectedHTCX(struct oxr_logger *log,
+                                                   struct oxr_instance *inst,
+                                                   const XrViveTrackerPathsHTCX *paths)
+{
+	XrEventDataViveTrackerConnectedHTCX *connected;
+	struct oxr_event *event = NULL;
+
+	ALLOC(log, inst, &event, &connected);
+
+	connected->type = XR_TYPE_EVENT_DATA_VIVE_TRACKER_CONNECTED_HTCX;
+	// The event's paths member is not const in the OpenXR headers.
+	connected->paths = (XrViveTrackerPathsHTCX *)paths;
+
+	lock(inst);
+	push(inst, event);
+	unlock(inst);
+
+	return XR_SUCCESS;
+}
+#endif
+
 XrResult
 oxr_event_push_XrEventDataReferenceSpaceChangePending(struct oxr_logger *log,
                                                       struct oxr_session *sess,

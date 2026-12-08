@@ -565,9 +565,10 @@ binding_device_from_cache(const struct oxr_io_cache *io_cache, int32_t index)
 
 /*!
  * Every top-level role (left, right, gamepad, head, eyes) is looked up in the
- * io cache via the matching @ref xrt_io_cache_info role index.
+ * io cache via the matching @ref xrt_io_cache_info role index; a tracker role
+ * path via the first device with that tracker role (oxr_io_cache_role_index).
  */
-#define GET_BINDING_DEVICE(NAME, IOC) binding_device_from_cache((IOC), (IOC)->info.NAME)
+#define GET_BINDING_DEVICE(NAME, IOC) binding_device_from_cache((IOC), oxr_io_cache_role_index(&(IOC)->info, NAME))
 
 static void
 resolve_binding_infos_from_roles(struct oxr_logger *log,
@@ -1393,6 +1394,27 @@ session_update_action_bindings(struct oxr_logger *log,
 	} while (false);
 	OXR_FOR_EACH_VALID_SUBACTION_PATH(POPULATE_PROFILE)
 #undef POPULATE_PROFILE
+
+	/*
+	 * A tracker role path is not latched: when no device has the role any
+	 * more (the tracker got another role, or went away), the path has no
+	 * interaction profile, as XR_HTCX_vive_tracker_interaction says.
+	 */
+#define CLEAR_TRACKER_ROLE_PROFILE(X, ROLE)                                                                            \
+	if (profiles.X.profile == NULL && action_context->X != XR_NULL_PATH) {                                         \
+		action_context->X = XR_NULL_PATH;                                                                      \
+		interaction_profile_changed = true;                                                                    \
+	}
+	OXR_FOR_EACH_VIVE_TRACKER_ROLE(CLEAR_TRACKER_ROLE_PROFILE)
+#undef CLEAR_TRACKER_ROLE_PROFILE
+
+#ifdef OXR_HAVE_HTCX_vive_tracker_interaction
+	// A tracker that is new, or has another role, is announced too.
+	XrResult tracker_ret = oxr_vive_tracker_notice_devices(log, inst, &action_context->io_cache.info);
+	if (tracker_ret != XR_SUCCESS) {
+		return tracker_ret;
+	}
+#endif
 
 	*out_interaction_profile_changed = interaction_profile_changed;
 

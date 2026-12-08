@@ -184,3 +184,19 @@ oxr_io_cache_has_output(const struct oxr_io_cache *cache,
 
 	return false;
 }
+
+int32_t
+oxr_io_cache_tracker_role_index(const struct xrt_io_cache_info *info, enum xrt_tracker_role role)
+{
+	if (role == XRT_TRACKER_ROLE_NONE) {
+		return -1;
+	}
+
+	for (uint32_t i = 0; i < info->device_count; i++) {
+		if (info->devices[i].tracker_role == role) {
+			return (int32_t)i;
+		}
+	}
+
+	return -1;
+}

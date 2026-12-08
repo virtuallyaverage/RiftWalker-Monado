@@ -110,6 +110,10 @@ oxr_instance_destroy(struct oxr_logger *log, struct oxr_handle_base *hb)
 	os_mutex_destroy(&inst->system_init_lock);
 	os_mutex_destroy(&inst->sessions_mutex);
 
+#ifdef OXR_HAVE_HTCX_vive_tracker_interaction
+	oxr_vive_tracker_state_fini(&inst->vive_tracker);
+#endif
+
 	if (inst->system.view_config_mutex_created) {
 		os_mutex_destroy(&inst->system.view_config_mutex);
 	}
@@ -314,6 +318,13 @@ oxr_instance_create(struct oxr_logger *log,
 		ret = oxr_error(log, XR_ERROR_RUNTIME_FAILURE, "Failed to init sessions mutex");
 		return ret;
 	}
+
+#ifdef OXR_HAVE_HTCX_vive_tracker_interaction
+	ret = oxr_vive_tracker_state_init(&inst->vive_tracker);
+	if (ret != XR_SUCCESS) {
+		return oxr_error(log, ret, "Failed to init vive tracker state");
+	}
+#endif
 
 
 #ifdef XRT_FEATURE_CLIENT_DEBUG_GUI

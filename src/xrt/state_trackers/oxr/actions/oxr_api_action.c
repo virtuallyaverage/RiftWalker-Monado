@@ -434,6 +434,10 @@ oxr_xrGetCurrentInteractionProfile(XrSession session,
 
 	OXR_FOR_EACH_SUBACTION_PATH(COMPUTE_FAIL)
 #undef COMPUTE_FAIL
+	if (!oxr_vive_tracker_enabled(inst) &&
+	    oxr_subaction_path_is_vive_tracker_role(&inst->path_cache, topLevelUserPath)) {
+		fail = true;
+	}
 	if (fail) {
 		const char *str = NULL;
 		size_t len = 0;

@@ -54,6 +54,15 @@ get_xr_state_from_action_state_vec2(struct oxr_instance *inst,
 	data->currentState.y = state->value.vec2.y;
 }
 
+//! One tracker role subaction path of @ref OXR_ACTION_GET_FILLER.
+#define OXR_ACTION_GET_FILLER_PATH(TYPE, X)                                                                            \
+	if (subaction_paths.X && act_attached->X.current.active) {                                                     \
+		get_xr_state_from_action_state_##TYPE(sess->sys->inst, &act_attached->X.current, data);                \
+	}
+#define OXR_ACTION_GET_FILLER_bool(X) OXR_ACTION_GET_FILLER_PATH(bool, X)
+#define OXR_ACTION_GET_FILLER_vec1(X) OXR_ACTION_GET_FILLER_PATH(vec1, X)
+#define OXR_ACTION_GET_FILLER_vec2(X) OXR_ACTION_GET_FILLER_PATH(vec2, X)
+
 /*!
  * This populates the internals of action get state functions.
  *
@@ -77,7 +86,8 @@ get_xr_state_from_action_state_vec2(struct oxr_instance *inst,
 	}                                                                                                              \
 	if (subaction_paths.gamepad && act_attached->gamepad.current.active) {                                         \
 		get_xr_state_from_action_state_##TYPE(sess->sys->inst, &act_attached->gamepad.current, data);          \
-	}
+	}                                                                                                              \
+	OXR_FOR_EACH_VIVE_TRACKER_ROLE_SUBACTION_PATH(OXR_ACTION_GET_FILLER_##TYPE)
 
 /*!
  * Clear the actual data members of the XrActionState* types, to have the

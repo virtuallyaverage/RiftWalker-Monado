@@ -14,6 +14,7 @@
 #include "oxr_defines.h"
 #include "oxr_extension_support.h"
 #include "oxr_forward_declarations.h"
+#include "oxr_subaction.h"
 
 
 #ifdef __cplusplus
@@ -154,6 +155,44 @@ XRT_NONNULL_ALL bool
 oxr_io_cache_has_output(const struct oxr_io_cache *cache,
                         const struct xrt_io_cache_device *dev,
                         enum xrt_output_name name);
+
+/*!
+ * Index in @ref xrt_io_cache_info::devices of the first device that has the
+ * tracker role @p role, or -1 if none has it.
+ *
+ * @public @memberof oxr_io_cache
+ */
+XRT_NONNULL_ALL int32_t
+oxr_io_cache_tracker_role_index(const struct xrt_io_cache_info *info, enum xrt_tracker_role role);
+
+/*!
+ * Index in @ref xrt_io_cache_info::devices of the device for a top-level
+ * user path, by the path's shorthand name (see oxr_subaction.h); -1 if the
+ * path has no device now.
+ *
+ * @public @memberof oxr_io_cache
+ */
+#define oxr_io_cache_role_index(INFO, NAME) (oxr_io_cache_role_index_##NAME(INFO))
+
+#define OXR_IO_CACHE_ROLE_INDEX_FIELD(NAME)                                                                            \
+	static inline int32_t oxr_io_cache_role_index_##NAME(const struct xrt_io_cache_info *info)                     \
+	{                                                                                                              \
+		return info->NAME;                                                                                     \
+	}
+OXR_IO_CACHE_ROLE_INDEX_FIELD(left)
+OXR_IO_CACHE_ROLE_INDEX_FIELD(right)
+OXR_IO_CACHE_ROLE_INDEX_FIELD(head)
+OXR_IO_CACHE_ROLE_INDEX_FIELD(gamepad)
+OXR_IO_CACHE_ROLE_INDEX_FIELD(eyes)
+#undef OXR_IO_CACHE_ROLE_INDEX_FIELD
+
+#define OXR_IO_CACHE_ROLE_INDEX_TRACKER(NAME, ROLE)                                                                    \
+	static inline int32_t oxr_io_cache_role_index_##NAME(const struct xrt_io_cache_info *info)                     \
+	{                                                                                                              \
+		return oxr_io_cache_tracker_role_index(info, ROLE);                                                    \
+	}
+OXR_FOR_EACH_VIVE_TRACKER_ROLE(OXR_IO_CACHE_ROLE_INDEX_TRACKER)
+#undef OXR_IO_CACHE_ROLE_INDEX_TRACKER
 
 
 #ifdef __cplusplus

@@ -53,3 +53,20 @@ oxr_classify_subaction_paths(const struct oxr_instance_path_cache *cache,
 
 	return true;
 }
+
+bool
+oxr_subaction_path_is_vive_tracker_role(const struct oxr_instance_path_cache *cache, XrPath path)
+{
+	if (path == XR_NULL_PATH) {
+		return false;
+	}
+
+#define IS_ROLE_PATH(X)                                                                                                \
+	if (path == cache->X) {                                                                                        \
+		return true;                                                                                           \
+	}
+	OXR_FOR_EACH_VIVE_TRACKER_ROLE_SUBACTION_PATH(IS_ROLE_PATH)
+#undef IS_ROLE_PATH
+
+	return false;
+}

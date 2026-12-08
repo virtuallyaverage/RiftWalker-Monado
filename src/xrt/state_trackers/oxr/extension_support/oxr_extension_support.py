@@ -120,7 +120,7 @@ EXTENSIONS = (
     ['XR_VARJO_quad_views', 'XRT_FEATURE_OPENXR_VARJO_QUAD_VIEWS'],
     # Experimental extensions, sorted alphabetically.
     ['XR_EXTX_overlay', 'XRT_FEATURE_OPENXR_OVERLAY'],
-    ['XR_HTCX_vive_tracker_interaction', 'ALWAYS_DISABLED'],
+    ['XR_HTCX_vive_tracker_interaction', 'XRT_FEATURE_OPENXR_INTERACTION_VIVE_TRACKER_HTCX'],
     ['XR_MNDX_ball_on_a_stick_controller', 'XRT_FEATURE_OPENXR_INTERACTION_MNDX'],
     ['XR_MNDX_blubur_s1', 'XRT_FEATURE_OPENXR_INTERACTION_MNDX'],
     ['XR_MNDX_composition_layer_alpha_blend_system_ui', 'XRT_FEATURE_OPENXR_LAYER_MNDX_ALPHA_BLEND_SYSTEM_UI'],
