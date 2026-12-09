@@ -378,6 +378,13 @@ math_quat_ensure_normalized(struct xrt_quat *inout)
 	const float TOLERANCE = FLOAT_EPSILON * 5;
 
 	auto rot = copy(*inout);
+
+	// A NaN fails no comparison below and normalizing keeps it, so reject
+	// non-finite coefficients first, as math_quat_validate does.
+	if (!rot.coeffs().allFinite()) {
+		return false;
+	}
+
 	auto norm = rot.norm();
 	if (norm > 1.0f + TOLERANCE || norm < 1.0f - TOLERANCE) {
 		return false;

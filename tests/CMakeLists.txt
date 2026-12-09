@@ -21,6 +21,7 @@ set(tests
     tests_pose
     tests_quat_change_of_basis
     tests_quat_swing_twist
+    tests_quat_validate
     tests_quatexpmap
     tests_rational
     tests_relation_chain
@@ -99,6 +100,7 @@ target_link_libraries(tests_tracking_origin_id PRIVATE xrt-interfaces)
 target_link_libraries(tests_pose PRIVATE aux_math)
 target_link_libraries(tests_quat_change_of_basis PRIVATE aux_math)
 target_link_libraries(tests_quat_swing_twist PRIVATE aux_math)
+target_link_libraries(tests_quat_validate PRIVATE aux_math)
 target_link_libraries(tests_vec3_angle PRIVATE aux_math)
 
 if(XRT_BUILD_DRIVER_HANDTRACKING)

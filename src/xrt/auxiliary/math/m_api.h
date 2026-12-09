@@ -391,7 +391,8 @@ math_quat_normalize(struct xrt_quat *inout);
  * Normalizes a quaternion if it has accumulated float precision errors.
  * Returns true if the quaternion was already normalized or was normalized after
  * being found within a small float precision tolerance.
- * Returns false if the quaternion was not at all normalized.
+ * Returns false if the quaternion was not at all normalized, or if any of its
+ * coefficients is not finite (NaN or infinity).
  *
  * @relates xrt_quat
  * @ingroup aux_math
