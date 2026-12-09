@@ -846,6 +846,57 @@ xrt_to_view_state_flags(enum xrt_space_relation_flags flags)
 	return res;
 }
 
+/*!
+ * The device's own fields of view, for when getting the view poses failed:
+ * the HMD parts' fovs, and for emulated quad views the inset views at half
+ * the fov of their context views, as get_device_fovs_and_poses makes them.
+ * Without HMD parts the fovs are left as they are.
+ */
+static void
+get_static_device_fovs(struct xrt_device *xdev, uint32_t view_count, struct xrt_fov *out_fovs)
+{
+	if (xdev->hmd == NULL) {
+		return;
+	}
+
+	for (uint32_t i = 0; i < view_count && i < XRT_MAX_VIEWS; i++) {
+		if (i >= 2 && !xdev->supported.get_views_quad) {
+			const struct xrt_fov src_fov = out_fovs[i - 2];
+			out_fovs[i] = (struct xrt_fov){
+			    .angle_left = src_fov.angle_left / 2,
+			    .angle_right = src_fov.angle_right / 2,
+			    .angle_up = src_fov.angle_up / 2,
+			    .angle_down = src_fov.angle_down / 2,
+			};
+		} else {
+			out_fovs[i] = xdev->hmd->distortion.fov[i];
+		}
+	}
+}
+
+/*!
+ * Writes the outputs of xrLocateViews for views without a pose: no view
+ * state flags, and for each view the identity pose and the given fov.
+ *
+ * With the flags clear an application must not read the poses, but one
+ * that does then reads defined, valid values and not memory that the
+ * runtime left unwritten. The OpenXR specification (Buffer Size Parameter
+ * Behavior) has a successful call write all the elements it counts in
+ * viewCountOutput, and the view state flags are the only way to tell the
+ * application that the views have no pose.
+ */
+static void
+write_views_without_pose(XrViewState *viewState, uint32_t view_count, const struct xrt_fov *fovs, XrView *views)
+{
+	viewState->viewStateFlags = 0;
+
+	for (uint32_t i = 0; i < view_count; i++) {
+		const struct xrt_pose identity = XRT_POSE_IDENTITY;
+		OXR_XRT_POSE_TO_XRPOSEF(identity, views[i].pose);
+		OXR_XRT_FOV_TO_XRFOVF(fovs[i], views[i].fov);
+	}
+}
+
 XrResult
 oxr_session_locate_views(struct oxr_logger *log,
                          struct oxr_session *sess,
@@ -911,6 +962,8 @@ oxr_session_locate_views(struct oxr_logger *log,
 	    &T_xdev_head,                //
 	    &data);                      //
 	if (ret != XR_SUCCESS) {
+		get_static_device_fovs(xdev, view_count, data.fovs);
+		write_views_without_pose(viewState, view_count, data.fovs, views);
 		if (print) {
 			oxr_slog(&slog, "\n\tReturning invalid poses");
 			oxr_log_slog(log, &slog);
@@ -929,6 +982,8 @@ oxr_session_locate_views(struct oxr_logger *log,
 	    viewLocateInfo->displayTime, //
 	    &T_base_xdev);               //
 	if (ret != XR_SUCCESS || T_base_xdev.relation_flags == 0) {
+		// Without a relation the call still succeeds, so it must write the views.
+		write_views_without_pose(viewState, view_count, data.fovs, views);
 		if (print) {
 			oxr_slog(&slog, "\n\tReturning invalid poses");
 			oxr_log_slog(log, &slog);
@@ -1015,10 +1070,13 @@ oxr_session_locate_views(struct oxr_logger *log,
 			struct xrt_quat norm = *q;
 			math_quat_normalize(&norm);
 			oxr_slog_cancel(&slog);
-			return oxr_error(log, XR_ERROR_RUNTIME_FAILURE,
-			                 "Quaternion %a %a %a %a (normalized %a %a %a %a) "
-			                 "in xrLocateViews was invalid",
-			                 q->x, q->y, q->z, q->w, norm.x, norm.y, norm.z, norm.w);
+			XrResult err = oxr_error(log, XR_ERROR_RUNTIME_FAILURE,
+			                         "Quaternion %a %a %a %a (normalized %a %a %a %a) "
+			                         "in xrLocateViews was invalid",
+			                         q->x, q->y, q->z, q->w, norm.x, norm.y, norm.z, norm.w);
+			// Leave no view of this call with the invalid pose.
+			write_views_without_pose(viewState, view_count, data.fovs, views);
+			return err;
 		}
 
 		if (i == 0) {
